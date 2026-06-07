@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FB"
+    android:background="@color/window_background"
     tools:context=".view.ProfileFragment">
 
     <ScrollView
@@ -17,14 +17,14 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="20dp">
+            android:padding="@dimen/spacing_24">
 
             <!-- Profile Header Section -->
             <FrameLayout
                 android:id="@+id/profilePicContainer"
                 android:layout_width="110dp"
                 android:layout_height="110dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="@dimen/spacing_24"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -32,7 +32,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/profile_circle"
-                    android:backgroundTint="#C1272D" />
+                    android:backgroundTint="@color/primaryRed" />
 
                 <FrameLayout
                     android:id="@+id/cardProfileImage"
@@ -40,7 +40,7 @@
                     android:layout_height="100dp"
                     android:layout_gravity="center"
                     android:background="@drawable/profile_circle"
-                    android:backgroundTint="#FFFFFF">
+                    android:backgroundTint="@color/white">
 
                     <ImageView
                         android:id="@+id/ivProfileImage"
@@ -58,7 +58,7 @@
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:text="CC"
-                        android:textColor="#D1D5DB"
+                        android:textColor="@color/gray_200"
                         android:textSize="32sp"
                         android:textStyle="bold" />
                 </FrameLayout>
@@ -71,7 +71,7 @@
                     android:background="@drawable/bg_circle_blue_plus"
                     android:padding="8dp"
                     android:src="@drawable/add"
-                    app:tint="@android:color/white"
+                    app:tint="@color/white"
                     android:contentDescription="Add Photo" />
             </FrameLayout>
 
@@ -79,7 +79,7 @@
                 android:id="@+id/llStats"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
+                android:layout_marginStart="@dimen/spacing_24"
                 android:gravity="center"
                 android:orientation="horizontal"
                 app:layout_constraintBottom_toBottomOf="@id/profilePicContainer"
@@ -99,16 +99,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textColor="#000000"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        style="@style/TextAppearance.CampusConnect.SubHeading" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="SKILLS"
-                        android:textColor="#6B7280"
-                        android:textSize="10sp"
+                        style="@style/TextAppearance.CampusConnect.Subtitle"
+                        android:textSize="@dimen/text_caption"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -124,16 +122,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textColor="#000000"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        style="@style/TextAppearance.CampusConnect.SubHeading" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="STARTUPS"
-                        android:textColor="#6B7280"
-                        android:textSize="10sp"
+                        style="@style/TextAppearance.CampusConnect.Subtitle"
+                        android:textSize="@dimen/text_caption"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -149,16 +145,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textColor="#000000"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        style="@style/TextAppearance.CampusConnect.SubHeading" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="EVENTS"
-                        android:textColor="#6B7280"
-                        android:textSize="10sp"
+                        style="@style/TextAppearance.CampusConnect.Subtitle"
+                        android:textSize="@dimen/text_caption"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -168,22 +162,19 @@
                 android:id="@+id/tvProfileName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/spacing_16"
                 android:text=""
-                android:textColor="#000000"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/profilePicContainer" />
+                style="@style/TextAppearance.CampusConnect.Heading"
+                android:textSize="24sp" />
 
             <TextView
                 android:id="@+id/tvProfileSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/spacing_4"
                 android:text=""
-                android:textColor="#6B7280"
-                android:textSize="14sp"
+                style="@style/TextAppearance.CampusConnect.Body"
+                android:textSize="@dimen/text_body_medium"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvProfileName" />
 
@@ -191,11 +182,10 @@
                 android:id="@+id/tvProfileBio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="@dimen/spacing_12"
                 android:text=""
-                android:textColor="#1F2937"
-                android:textSize="14sp"
+                style="@style/TextAppearance.CampusConnect.Body"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvProfileSubtitle" />
 
             <!-- Buttons Row -->
@@ -203,48 +193,39 @@
                 android:id="@+id/llButtons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="@dimen/spacing_24"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 app:layout_constraintTop_toBottomOf="@id/tvProfileBio">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEditProfile"
+                    style="@style/Widget.CampusConnect.Button.Secondary"
                     android:layout_width="0dp"
-                    android:layout_height="50dp"
+                    android:layout_height="@dimen/button_height"
                     android:layout_weight="1"
-                    android:backgroundTint="#F3F4F6"
                     android:text="Edit Profile"
-                    android:textAllCaps="false"
-                    android:textColor="#000000"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="12dp"
-                    app:elevation="0dp" />
+                    android:backgroundTint="@color/gray_100"
+                    android:textColor="@color/gray_900" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnResume"
+                    style="@style/Widget.CampusConnect.Button.Primary"
                     android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="12dp"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginStart="@dimen/spacing_12"
                     android:layout_weight="1.2"
-                    android:backgroundTint="#C1272D"
                     android:text="Resume"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="12dp"
                     app:icon="@drawable/ic_resume"
                     app:iconGravity="textStart"
-                    app:iconPadding="8dp"
+                    app:iconPadding="@dimen/spacing_8"
                     app:iconSize="18dp" />
 
                 <FrameLayout
                     android:id="@+id/btnChatListFAB"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="12dp"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="@dimen/spacing_12"
                     android:background="@drawable/bg_white_rounded_card"
                     android:elevation="2dp">
 
@@ -253,7 +234,7 @@
                         android:layout_height="24dp"
                         android:layout_gravity="center"
                         android:src="@drawable/sms"
-                        app:tint="#000000"
+                        app:tint="@color/gray_900"
                         android:contentDescription="Chat" />
                 </FrameLayout>
             </LinearLayout>
@@ -263,23 +244,23 @@
                 android:id="@+id/llSelfOptions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="@dimen/spacing_32"
                 android:orientation="vertical"
                 app:layout_constraintTop_toBottomOf="@id/llButtons">
 
                 <!-- Settings -->
-                <FrameLayout
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnSettings"
+                    style="@style/Widget.CampusConnect.Card"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_white_rounded_card"
-                    android:elevation="0dp">
+                    android:layout_marginBottom="@dimen/spacing_12"
+                    app:cardElevation="0dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="16dp">
+                        android:paddingHorizontal="@dimen/spacing_16">
 
                         <ImageView
                             android:id="@+id/ivSettingsIcon"
@@ -289,17 +270,16 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#6B7280"
+                            app:tint="@color/gray_500"
                             android:contentDescription="Settings" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="@dimen/spacing_16"
                             android:text="Settings"
-                            android:textColor="#000000"
+                            style="@style/TextAppearance.CampusConnect.SubHeading"
                             android:textSize="16sp"
-                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toEndOf="@id/ivSettingsIcon"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -311,24 +291,24 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#D1D5DB"
+                            app:tint="@color/gray_200"
                             android:contentDescription="Go" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
-                </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- My Skills -->
-                <FrameLayout
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnMySkills"
+                    style="@style/Widget.CampusConnect.Card"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_white_rounded_card"
-                    android:elevation="0dp">
+                    android:layout_marginBottom="@dimen/spacing_12"
+                    app:cardElevation="0dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="16dp">
+                        android:paddingHorizontal="@dimen/spacing_16">
 
                         <ImageView
                             android:id="@+id/ivSkillsIcon"
@@ -344,11 +324,10 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="@dimen/spacing_16"
                             android:text="My Skills"
-                            android:textColor="#000000"
+                            style="@style/TextAppearance.CampusConnect.SubHeading"
                             android:textSize="16sp"
-                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toEndOf="@id/ivSkillsIcon"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -360,24 +339,24 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#D1D5DB"
+                            app:tint="@color/gray_200"
                             android:contentDescription="Go" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
-                </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- My Registrations -->
-                <FrameLayout
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/optionMyEvents"
+                    style="@style/Widget.CampusConnect.Card"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_white_rounded_card"
-                    android:elevation="0dp">
+                    android:layout_marginBottom="@dimen/spacing_12"
+                    app:cardElevation="0dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="16dp">
+                        android:paddingHorizontal="@dimen/spacing_16">
 
                         <ImageView
                             android:id="@+id/ivEventsIcon"
@@ -387,17 +366,16 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#3B82F6"
+                            app:tint="@color/info"
                             android:contentDescription="Events" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="@dimen/spacing_16"
                             android:text="My Registrations"
-                            android:textColor="#000000"
+                            style="@style/TextAppearance.CampusConnect.SubHeading"
                             android:textSize="16sp"
-                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toEndOf="@id/ivEventsIcon"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -409,24 +387,24 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#D1D5DB"
+                            app:tint="@color/gray_200"
                             android:contentDescription="Go" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
-                </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- My Startup Ideas -->
-                <FrameLayout
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/optionMyStartups"
+                    style="@style/Widget.CampusConnect.Card"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_white_rounded_card"
-                    android:elevation="0dp">
+                    android:layout_marginBottom="@dimen/spacing_12"
+                    app:cardElevation="0dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="16dp">
+                        android:paddingHorizontal="@dimen/spacing_16">
 
                         <ImageView
                             android:id="@+id/ivStartupIcon"
@@ -436,17 +414,16 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#F59E0B"
+                            app:tint="@color/warning"
                             android:contentDescription="Startups" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="@dimen/spacing_16"
                             android:text="My Startup Ideas"
-                            android:textColor="#000000"
+                            style="@style/TextAppearance.CampusConnect.SubHeading"
                             android:textSize="16sp"
-                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toEndOf="@id/ivStartupIcon"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -458,24 +435,24 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#D1D5DB"
+                            app:tint="@color/gray_200"
                             android:contentDescription="Go" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
-                </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- Logout -->
-                <FrameLayout
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnLogout"
+                    style="@style/Widget.CampusConnect.Card"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
-                    android:layout_marginBottom="40dp"
-                    android:background="@drawable/bg_white_rounded_card"
-                    android:elevation="0dp">
+                    android:layout_marginBottom="@dimen/spacing_40"
+                    app:cardElevation="0dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:paddingHorizontal="16dp">
+                        android:paddingHorizontal="@dimen/spacing_16">
 
                         <ImageView
                             android:id="@+id/ivLogoutIcon"
@@ -485,17 +462,16 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#EF4444"
+                            app:tint="@color/error"
                             android:contentDescription="Logout" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
+                            android:layout_marginStart="@dimen/spacing_16"
                             android:text="Logout"
-                            android:textColor="#000000"
+                            style="@style/TextAppearance.CampusConnect.SubHeading"
                             android:textSize="16sp"
-                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toEndOf="@id/ivLogoutIcon"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -507,10 +483,10 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#D1D5DB"
+                            app:tint="@color/gray_200"
                             android:contentDescription="Go" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
-                </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
 
@@ -519,7 +495,7 @@
             <TextView android:id="@+id/tvStartupCount" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
             <TextView android:id="@+id/tvMySkillsHeader" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
             <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMySkills" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <Button android:id="@+id/btnSaveChanges" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveChanges" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
             <include android:id="@+id/optionMySkills" layout="@layout/item_profile_option" android:visibility="gone" />
             <include android:id="@+id/btnAboutUs" layout="@layout/item_profile_option" android:visibility="gone" />
             <include android:id="@+id/optionPostIdeas" layout="@layout/item_profile_option" android:visibility="gone" />

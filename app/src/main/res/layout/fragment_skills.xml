@@ -4,23 +4,24 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FB"
+    android:background="@color/window_background"
     tools:context=".view.SkillsFragment">
 
     <!-- Top Bar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
+        android:layout_height="@dimen/header_height"
+        android:paddingHorizontal="@dimen/spacing_16"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/ivLogo"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:scaleType="fitCenter"
             android:src="@drawable/rkulogo"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:contentDescription="RKU Logo" />
@@ -28,7 +29,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/spacing_12"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@id/ivLogo"
             app:layout_constraintStart_toEndOf="@id/ivLogo"
@@ -38,26 +39,24 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Welcome,"
-                android:textColor="#6B7280"
-                android:textSize="14sp" />
+                style="@style/TextAppearance.CampusConnect.Subtitle" />
 
             <TextView
                 android:id="@+id/tvUserName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Student"
-                android:textColor="#000000"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                style="@style/TextAppearance.CampusConnect.SubHeading"
+                android:textSize="18sp" />
         </LinearLayout>
 
         <FrameLayout
             android:id="@+id/btnSearch"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="@dimen/spacing_12"
             android:background="@drawable/profile_circle"
-            android:backgroundTint="@android:color/white"
+            android:backgroundTint="@color/white"
             android:elevation="2dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnNotifications"
@@ -67,7 +66,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:src="@drawable/search"
-                app:tint="#000000"
+                app:tint="@color/gray_900"
                 android:contentDescription="Search" />
         </FrameLayout>
 
@@ -76,7 +75,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/profile_circle"
-            android:backgroundTint="@android:color/white"
+            android:backgroundTint="@color/white"
             android:elevation="2dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -86,7 +85,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_notification"
-                app:tint="#000000"
+                app:tint="@color/gray_900"
                 android:contentDescription="Notifications" />
             <View
                 android:id="@+id/viewNotificationBadge"
@@ -98,70 +97,68 @@
         </FrameLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <LinearLayout
-        android:id="@+id/llBrowseHeader"
+    <TextView
+        android:id="@+id/tvBrowseTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/topBar">
+        android:layout_marginHorizontal="@dimen/spacing_16"
+        android:layout_marginTop="@dimen/spacing_8"
+        android:text="Browse Skills"
+        style="@style/TextAppearance.CampusConnect.Heading"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
 
-        <TextView
+    <!-- Search Bar Container -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cvSearch"
+        style="@style/Widget.CampusConnect.Card"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="@dimen/spacing_16"
+        android:layout_marginTop="@dimen/spacing_8"
+        android:visibility="gone"
+        app:cardElevation="2dp"
+        app:layout_constraintTop_toBottomOf="@id/tvBrowseTitle">
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Browse Skills"
-            android:textColor="#000000"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_16">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/search"
+                app:tint="@color/gray_400"
+                android:contentDescription="Search Icon" />
+
+            <EditText
+                android:id="@+id/etSearchSkills"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/spacing_12"
+                android:background="@android:color/transparent"
+                android:hint="Search skills...."
+                android:inputType="text"
+                android:textColor="@color/gray_900"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSkills"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/spacing_16"
         android:clipToPadding="false"
         android:paddingBottom="100dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/llBrowseHeader" />
-
-    <!-- Search Bar Container -->
-    <LinearLayout
-        android:id="@+id/cvSearch"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        android:visibility="gone"
-        android:background="@drawable/bg_white_rounded_card"
-        android:elevation="4dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        app:layout_constraintTop_toBottomOf="@id/llBrowseHeader">
-
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@drawable/search"
-            app:tint="#6B7280"
-            android:contentDescription="Search Icon" />
-
-        <EditText
-            android:id="@+id/etSearchSkills"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginStart="12dp"
-            android:background="@android:color/transparent"
-            android:hint="Search skills...."
-            android:inputType="text"
-            android:textColor="#000000"
-            android:textSize="14sp" />
-    </LinearLayout>
+        app:layout_constraintTop_toBottomOf="@id/cvSearch"
+        tools:layout_editor_absoluteX="0dp" />
 
     <!-- Hidden elements for code compatibility -->
+    <LinearLayout android:id="@+id/llBrowseHeader" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
     <FrameLayout android:id="@+id/cvLogo" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

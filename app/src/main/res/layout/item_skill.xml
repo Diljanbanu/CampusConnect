@@ -1,141 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.CampusConnect.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="10dp"
-    android:background="@drawable/bg_white_rounded_card"
-    android:elevation="2dp"
-    android:padding="20dp">
+    android:layout_marginHorizontal="@dimen/spacing_16"
+    android:layout_marginVertical="@dimen/spacing_8">
 
-    <TextView
-        android:id="@+id/tvSkillCategory"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_category_item"
-        android:backgroundTint="#FFF1F1"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="4dp"
-        android:text="TECH"
-        android:textColor="#C1272D"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:padding="@dimen/spacing_20">
 
-    <LinearLayout
-        android:id="@+id/llActions"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        <TextView
+            android:id="@+id/tvSkillCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_category_item"
+            android:backgroundTint="@color/primaryRedLight"
+            android:paddingHorizontal="@dimen/spacing_12"
+            android:paddingVertical="@dimen/spacing_4"
+            android:text="TECH"
+            android:textColor="@color/primaryRed"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/llActions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <FrameLayout
+                android:id="@+id/btnChat"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/profile_circle"
+                android:backgroundTint="@color/primaryRedLight">
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/sms"
+                    app:tint="@color/primaryRed"
+                    android:contentDescription="Chat" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btnEmail"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="@dimen/spacing_12"
+                android:background="@drawable/profile_circle"
+                android:backgroundTint="#F1F5FE">
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/mail"
+                    app:tint="@color/info"
+                    android:contentDescription="Email" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSkillName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_16"
+            android:text="Flutter Dev"
+            style="@style/TextAppearance.CampusConnect.SubHeading"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSkillCategory" />
+
+        <TextView
+            android:id="@+id/tvSkillDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8"
+            android:text="Building cross-platform apps with smooth animations."
+            style="@style/TextAppearance.CampusConnect.Body"
+            android:textSize="@dimen/text_body_small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSkillName" />
 
         <FrameLayout
-            android:id="@+id/btnChat"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:id="@+id/cvUserImage"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="@dimen/spacing_24"
             android:background="@drawable/profile_circle"
-            android:backgroundTint="#FFF1F1">
+            android:backgroundTint="@color/gray_200"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSkillDescription">
             <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:layout_gravity="center"
-                android:src="@drawable/sms"
-                app:tint="#C1272D" />
+                android:id="@+id/ivUserImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_profile_placeholder"
+                android:background="@drawable/profile_circle"
+                android:clipToOutline="true"
+                android:contentDescription="User Image" />
         </FrameLayout>
 
-        <FrameLayout
-            android:id="@+id/btnEmail"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginStart="12dp"
-            android:background="@drawable/profile_circle"
-            android:backgroundTint="#F1F5FE">
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:layout_gravity="center"
-                android:src="@drawable/mail"
-                app:tint="#3B82F6" />
-        </FrameLayout>
-    </LinearLayout>
+        <TextView
+            android:id="@+id/tvStudentName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_12"
+            android:text="Arjun Mehta"
+            style="@style/TextAppearance.CampusConnect.SubHeading"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@id/cvUserImage"
+            app:layout_constraintEnd_toStartOf="@id/btnViewProfile"
+            app:layout_constraintStart_toEndOf="@id/cvUserImage"
+            app:layout_constraintTop_toTopOf="@id/cvUserImage" />
 
-    <TextView
-        android:id="@+id/tvSkillName"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Flutter Dev"
-        android:textColor="#000000"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvSkillCategory" />
+        <TextView
+            android:id="@+id/btnViewProfile"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VIEW PROFILE >"
+            android:textColor="@color/primaryRed"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/cvUserImage"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/cvUserImage" />
 
-    <TextView
-        android:id="@+id/tvSkillDescription"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:lineSpacingExtra="2dp"
-        android:text="Building cross-platform apps with smooth animations."
-        android:textColor="#6B7280"
-        android:textSize="13sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvSkillName" />
+        <!-- Hidden elements for compatibility -->
+        <RatingBar android:id="@+id/ratingBar" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:id="@+id/tvRating" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout android:id="@+id/llSkillActions" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout android:id="@+id/llPublicActions" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:id="@+id/tvSkillInitial" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
 
-    <FrameLayout
-        android:id="@+id/cvUserImage"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_marginTop="24dp"
-        android:background="@drawable/profile_circle"
-        android:backgroundTint="#E2E8F0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvSkillDescription">
-        <ImageView
-            android:id="@+id/ivUserImage"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_profile_placeholder" />
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/tvStudentName"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:text="Arjun Mehta"
-        android:textColor="#000000"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/cvUserImage"
-        app:layout_constraintEnd_toStartOf="@id/btnViewProfile"
-        app:layout_constraintStart_toEndOf="@id/cvUserImage"
-        app:layout_constraintTop_toTopOf="@id/cvUserImage" />
-
-    <TextView
-        android:id="@+id/btnViewProfile"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="VIEW PROFILE >"
-        android:textColor="#C1272D"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/cvUserImage"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/cvUserImage" />
-
-    <!-- Hidden elements for compatibility -->
-    <RatingBar android:id="@+id/ratingBar" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:id="@+id/tvRating" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <LinearLayout android:id="@+id/llSkillActions" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <LinearLayout android:id="@+id/llPublicActions" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:id="@+id/tvSkillInitial" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

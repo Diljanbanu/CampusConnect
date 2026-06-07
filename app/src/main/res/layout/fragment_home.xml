@@ -4,24 +4,24 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FB"
+    android:background="@color/window_background"
     tools:context=".view.HomeFragment">
 
     <!-- Top Bar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
+        android:layout_height="@dimen/header_height"
+        android:paddingHorizontal="@dimen/spacing_16"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Properly displayed RKU Logo without round background -->
         <ImageView
             android:id="@+id/ivLogo"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:scaleType="fitCenter"
             android:src="@drawable/rkulogo"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:contentDescription="RKU Logo" />
@@ -29,7 +29,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="@dimen/spacing_12"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@id/ivLogo"
             app:layout_constraintStart_toEndOf="@id/ivLogo"
@@ -39,26 +39,24 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Welcome,"
-                android:textColor="#6B7280"
-                android:textSize="14sp" />
+                style="@style/TextAppearance.CampusConnect.Subtitle" />
 
             <TextView
                 android:id="@+id/tvUserName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Student"
-                android:textColor="#000000"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                style="@style/TextAppearance.CampusConnect.SubHeading"
+                android:textSize="18sp" />
         </LinearLayout>
 
         <FrameLayout
             android:id="@+id/btnSearch"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="@dimen/spacing_12"
             android:background="@drawable/profile_circle"
-            android:backgroundTint="@android:color/white"
+            android:backgroundTint="@color/white"
             android:elevation="2dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnNotifications"
@@ -68,7 +66,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:src="@drawable/search"
-                app:tint="#000000"
+                app:tint="@color/gray_900"
                 android:contentDescription="Search" />
         </FrameLayout>
 
@@ -77,7 +75,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/profile_circle"
-            android:backgroundTint="@android:color/white"
+            android:backgroundTint="@color/white"
             android:elevation="2dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -87,7 +85,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_notification"
-                app:tint="#000000"
+                app:tint="@color/gray_900"
                 android:contentDescription="Notifications" />
             <View
                 android:id="@+id/viewNotificationBadge"
@@ -117,8 +115,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
+                android:paddingHorizontal="@dimen/spacing_16"
+                android:paddingVertical="@dimen/spacing_8"
                 android:scrollbars="none">
 
                 <LinearLayout
@@ -130,43 +128,32 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_category_selected"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
+                        android:paddingHorizontal="@dimen/spacing_24"
+                        android:paddingVertical="@dimen/spacing_8"
                         android:text="Latest"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/white"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="@dimen/spacing_12"
                         android:background="@drawable/bg_category_item"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
+                        android:paddingHorizontal="@dimen/spacing_24"
+                        android:paddingVertical="@dimen/spacing_8"
                         android:text="Technical"
-                        android:textColor="#000000"
+                        android:textColor="@color/gray_700"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="@dimen/spacing_12"
                         android:background="@drawable/bg_category_item"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
+                        android:paddingHorizontal="@dimen/spacing_24"
+                        android:paddingVertical="@dimen/spacing_8"
                         android:text="Cultural"
-                        android:textColor="#000000"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:background="@drawable/bg_category_item"
-                        android:paddingHorizontal="20dp"
-                        android:paddingVertical="10dp"
-                        android:text="Workshop"
-                        android:textColor="#000000"
+                        android:textColor="@color/gray_700"
                         android:textStyle="bold" />
                 </LinearLayout>
             </HorizontalScrollView>
@@ -175,16 +162,15 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:paddingHorizontal="16dp">
+                android:layout_marginTop="@dimen/spacing_24"
+                android:paddingHorizontal="@dimen/spacing_16">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Upcoming Events"
-                    android:textColor="#000000"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    style="@style/TextAppearance.CampusConnect.Heading"
+                    android:textSize="@dimen/text_h2" />
 
                 <TextView
                     android:id="@+id/btnSeeAllEvents"
@@ -193,148 +179,117 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:text="See All"
-                    android:textColor="#C1272D"
-                    android:textSize="16sp"
+                    android:textColor="@color/primaryRed"
+                    android:textSize="@dimen/text_body_large"
                     android:textStyle="bold" />
             </RelativeLayout>
 
             <!-- Featured Event Container -->
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardFeaturedEvent"
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_featured_event"
-                android:elevation="6dp"
-                android:padding="24dp">
+                android:layout_marginHorizontal="@dimen/spacing_16"
+                android:layout_marginTop="@dimen/spacing_16"
+                app:cardCornerRadius="@dimen/radius_large"
+                app:cardElevation="6dp"
+                app:strokeWidth="0dp">
 
-                <TextView
-                    android:id="@+id/tvBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_white_rounded_card"
-                    android:backgroundTint="#4DFFFFFF"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="4dp"
-                    android:text="ONGOING TECH-FEST"
-                    android:textColor="@android:color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvFeaturedEventTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Annual Convocation"
-                    android:textColor="@android:color/white"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvBadge" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvFeaturedEventTitle">
-
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:src="@drawable/event"
-                        app:tint="@android:color/white"
-                        android:contentDescription="Date" />
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_featured_event"
+                    android:padding="@dimen/spacing_24">
 
                     <TextView
-                        android:id="@+id/tvFeaturedEventDate"
+                        android:id="@+id/tvBadge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:text="24 Oct"
-                        android:textColor="@android:color/white"
-                        android:textSize="14sp" />
-
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_marginStart="16dp"
-                        android:src="@drawable/home"
-                        app:tint="@android:color/white"
-                        android:contentDescription="Location" />
+                        android:background="@drawable/bg_white_rounded_card"
+                        android:backgroundTint="#4DFFFFFF"
+                        android:paddingHorizontal="@dimen/spacing_12"
+                        android:paddingVertical="@dimen/spacing_4"
+                        android:text="ONGOING TECH-FEST"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_body_small"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvFeaturedEventLocation"
+                        android:id="@+id/tvFeaturedEventTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_16"
+                        android:text="Annual Convocation"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_h1"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvBadge" />
+
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:text="RKU Dome"
-                        android:textColor="@android:color/white"
-                        android:textSize="14sp" />
-                </LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                        android:layout_marginTop="@dimen/spacing_12"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvFeaturedEventTitle">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/event"
+                            app:tint="@color/white"
+                            android:contentDescription="Date" />
+
+                        <TextView
+                            android:id="@+id/tvFeaturedEventDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_8"
+                            android:text="24 Oct"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_body_medium" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginStart="@dimen/spacing_16"
+                            android:src="@drawable/home"
+                            app:tint="@color/white"
+                            android:contentDescription="Location" />
+
+                        <TextView
+                            android:id="@+id/tvFeaturedEventLocation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_8"
+                            android:text="RKU Dome"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_body_medium" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- New Skills Section -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="32dp"
+                android:layout_marginStart="@dimen/spacing_16"
+                android:layout_marginTop="@dimen/spacing_32"
                 android:text="New Skills"
-                android:textColor="#000000"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <!-- Search Bar Container -->
-            <LinearLayout
-                android:id="@+id/cvHomeSearch"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
-                android:visibility="gone"
-                android:background="@drawable/bg_white_rounded_card"
-                android:elevation="4dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="16dp">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/search"
-                    app:tint="#6B7280"
-                    android:contentDescription="Search Icon" />
-
-                <EditText
-                    android:id="@+id/etHomeSearch"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="12dp"
-                    android:background="@android:color/transparent"
-                    android:hint="Search skills...."
-                    android:inputType="text"
-                    android:textColor="#000000"
-                    android:textSize="14sp" />
-            </LinearLayout>
+                style="@style/TextAppearance.CampusConnect.Heading"
+                android:textSize="@dimen/text_h2" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvLatestSkills"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/spacing_16"
                 android:nestedScrollingEnabled="false" />
-
-            <!-- Hidden placeholders to keep code compatible -->
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvLatestEvents" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvFeaturedStartups" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
 
         </LinearLayout>
     </ScrollView>

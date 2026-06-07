@@ -1,97 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/window_background"
+    android:padding="@dimen/spacing_24"
+    tools:context=".view.OtpVerificationFragment">
 
     <ImageView
-        android:layout_width="120dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="32dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/rkulogo"
-        android:contentDescription="RKU Logo" />
+        android:id="@+id/btnBack"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/back_arrow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/gray_900"
+        android:contentDescription="Back" />
+
+    <ImageView
+        android:id="@+id/ivHeader"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="40dp"
+        android:src="@drawable/sms"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnBack"
+        app:tint="@color/primaryRed"
+        android:contentDescription="OTP Icon" />
 
     <TextView
+        android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="Verification"
-        android:textColor="#1A1C1E"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_marginTop="@dimen/spacing_24"
+        android:text="Verify OTP"
+        style="@style/TextAppearance.CampusConnect.Heading"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivHeader" />
 
     <TextView
         android:id="@+id/tvOtpDesc"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/spacing_8"
         android:gravity="center"
-        android:text="Enter the 6-digit code sent to your number"
-        android:textColor="#757575"
-        android:textSize="14sp" />
+        android:text="Enter the 4-digit verification code sent to your registered mobile number."
+        style="@style/TextAppearance.CampusConnect.Body"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilOtp"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:hint="OTP Code">
+        android:layout_marginTop="40dp"
+        app:boxCornerRadiusBottomEnd="@dimen/radius_medium"
+        app:boxCornerRadiusBottomStart="@dimen/radius_medium"
+        app:boxCornerRadiusTopEnd="@dimen/radius_medium"
+        app:boxCornerRadiusTopStart="@dimen/radius_medium"
+        app:boxStrokeColor="@color/gray_200"
+        app:hintEnabled="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvOtpDesc">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etOtp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="160dp"
+            android:layout_height="@dimen/input_height"
+            android:gravity="center"
+            android:hint="0 0 0 0"
             android:inputType="number"
-            android:maxLength="6"
-            android:textAlignment="center"
+            android:maxLength="4"
+            android:letterSpacing="0.5"
             android:textSize="20sp"
-            android:letterSpacing="0.5" />
+            android:textStyle="bold" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <TextView
         android:id="@+id/tvTimer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/spacing_24"
         android:text="00:60"
-        android:textColor="#FF0000"
-        android:textStyle="bold" />
+        android:textColor="@color/primaryRed"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tilOtp" />
 
     <LinearLayout
+        android:id="@+id/llResendContainer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:orientation="horizontal">
+        android:layout_marginTop="@dimen/spacing_16"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTimer">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Didn't receive code? "
-            android:textColor="#757575" />
+            style="@style/TextAppearance.CampusConnect.Body" />
 
         <TextView
             android:id="@+id/tvResend"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Resend"
-            android:textColor="#FF0000"
+            android:textColor="@color/primaryRed"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnVerify"
+        style="@style/Widget.CampusConnect.Button.Primary"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="32dp"
-        android:backgroundTint="#C1272D"
-        android:text="Verify"
-        android:textAllCaps="false"
-        android:textSize="18sp"
-        app:cornerRadius="12dp" />
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="40dp"
+        android:text="Verify OTP"
+        app:layout_constraintTop_toBottomOf="@id/llResendContainer" />
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

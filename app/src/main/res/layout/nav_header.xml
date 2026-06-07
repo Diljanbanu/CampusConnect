@@ -2,16 +2,16 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="180dp"
-    android:background="#C1272D"
+    android:background="@color/primaryRed"
     android:gravity="bottom"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="@dimen/spacing_24"
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
     <ImageView
         android:id="@+id/nav_header_logo"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
         android:scaleType="fitCenter"
         android:src="@drawable/rkulogo"
         android:contentDescription="RKU Logo" />
@@ -20,15 +20,17 @@
         android:id="@+id/nav_header_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/spacing_12"
         android:text="CampusConnect"
-        android:textAppearance="@style/TextAppearance.AppCompat.Body1"
-        android:textStyle="bold" />
+        style="@style/TextAppearance.CampusConnect.SubHeading"
+        android:textColor="@color/white" />
 
     <TextView
         android:id="@+id/nav_header_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="campusconnect2801@gmail.com" />
+        android:text="campusconnect2801@gmail.com"
+        style="@style/TextAppearance.CampusConnect.Subtitle"
+        android:textColor="#E2E8F0" />
 
 </LinearLayout>

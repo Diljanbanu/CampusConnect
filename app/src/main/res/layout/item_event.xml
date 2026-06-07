@@ -1,178 +1,175 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.CampusConnect.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="8dp"
-    android:background="@drawable/bg_white_rounded_card"
-    android:elevation="2dp"
-    android:padding="12dp">
+    android:layout_marginHorizontal="@dimen/spacing_16"
+    android:layout_marginVertical="@dimen/spacing_8">
 
-    <!-- Left Image Section -->
-    <FrameLayout
-        android:id="@+id/cvBanner"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_12">
+
+        <!-- Left Image Section -->
+        <FrameLayout
+            android:id="@+id/cvBanner"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+            <ImageView
+                android:id="@+id/ivEventBanner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/bg_featured_event"
+                android:background="@drawable/bg_white_rounded_card"
+                android:clipToOutline="true"
+                android:contentDescription="Event Banner" />
+            <TextView
+                android:id="@+id/tvStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_badge_upcoming"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="UPCOMING"
+                android:textColor="@color/white"
+                android:textSize="8sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- Right Content Section -->
+        <TextView
+            android:id="@+id/tvEventTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_12"
+            android:layout_marginEnd="@dimen/spacing_8"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="AI &amp; ML Workshop"
+            style="@style/TextAppearance.CampusConnect.SubHeading"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toStartOf="@id/ivBookmark"
+            app:layout_constraintStart_toEndOf="@id/cvBanner"
+            app:layout_constraintTop_toTopOf="@id/cvBanner" />
+
         <ImageView
-            android:id="@+id/ivEventBanner"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/bg_featured_event"
-            android:background="@drawable/bg_white_rounded_card"
-            android:clipToOutline="true"
-            android:contentDescription="Event Banner" />
+            android:id="@+id/ivBookmark"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_bookmark"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvEventTitle"
+            app:tint="@color/gray_400"
+            android:contentDescription="Bookmark" />
+
         <TextView
-            android:id="@+id/tvStatusBadge"
-            android:layout_width="wrap_content"
+            android:id="@+id/tvEventDesc"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="top|end"
-            android:layout_margin="4dp"
-            android:background="@drawable/bg_badge_upcoming"
-            android:paddingHorizontal="6dp"
-            android:paddingVertical="2dp"
-            android:text="UPCOMING"
-            android:textColor="@android:color/white"
-            android:textSize="8sp"
-            android:textStyle="bold" />
-    </FrameLayout>
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Learn basics of AI/ML and build real-world projects."
+            style="@style/TextAppearance.CampusConnect.Subtitle"
+            app:layout_constraintEnd_toStartOf="@id/llButtons"
+            app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvEventTitle" />
 
-    <!-- Right Content Section -->
-    <TextView
-        android:id="@+id/tvEventTitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="8dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:text="AI &amp; ML Workshop"
-        android:textColor="#000000"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@id/ivBookmark"
-        app:layout_constraintStart_toEndOf="@id/cvBanner"
-        app:layout_constraintTop_toTopOf="@id/cvBanner" />
-
-    <ImageView
-        android:id="@+id/ivBookmark"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:src="@drawable/ic_bookmark"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tvEventTitle"
-        app:tint="#94A3B8"
-        android:contentDescription="Bookmark" />
-
-    <TextView
-        android:id="@+id/tvEventDesc"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:text="Learn basics of AI/ML and build real-world projects."
-        android:textColor="#6B7280"
-        android:textSize="12sp"
-        app:layout_constraintEnd_toStartOf="@id/llButtons"
-        app:layout_constraintStart_toStartOf="@id/tvEventTitle"
-        app:layout_constraintTop_toBottomOf="@id/tvEventTitle" />
-
-    <LinearLayout
-        android:id="@+id/llDateTime"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app:layout_constraintStart_toStartOf="@id/tvEventTitle"
-        app:layout_constraintTop_toBottomOf="@id/tvEventDesc">
-        <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/event" app:tint="#6B7280" android:contentDescription="Date" />
-        <TextView android:id="@+id/tvEventDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="20 May 2024, 10:00 AM" android:textColor="#4B5563" android:textSize="11sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/llLocation"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app:layout_constraintStart_toStartOf="@id/tvEventTitle"
-        app:layout_constraintTop_toBottomOf="@id/llDateTime">
-        <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/home" app:tint="#6B7280" android:contentDescription="Location" />
-        <TextView android:id="@+id/tvEventLocation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="Seminar Hall, RKU" android:textColor="#4B5563" android:textSize="11sp" />
-    </LinearLayout>
-
-    <!-- Stats Section -->
-    <LinearLayout
-        android:id="@+id/llStats"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal"
-        app:layout_constraintStart_toStartOf="@id/tvEventTitle"
-        app:layout_constraintTop_toBottomOf="@id/llLocation">
-        <TextView
-            android:id="@+id/tvSeatsLeft"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_category_item"
-            android:backgroundTint="#F0FDF4"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="2dp"
-            android:text="120 Seats Left"
-            android:textColor="#16A34A"
-            android:textSize="10sp"
-            android:textStyle="bold" />
         <LinearLayout
+            android:id="@+id/llDateTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvEventDesc">
+            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/event" app:tint="@color/gray_500" android:contentDescription="Date" />
+            <TextView android:id="@+id/tvEventDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_4" android:text="20 May 2024, 10:00 AM" android:textColor="@color/gray_700" android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llLocation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+            app:layout_constraintTop_toBottomOf="@id/llDateTime">
+            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/home" app:tint="@color/gray_500" android:contentDescription="Location" />
+            <TextView android:id="@+id/tvEventLocation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_4" android:text="Seminar Hall, RKU" android:textColor="@color/gray_700" android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Stats Section -->
+        <LinearLayout
+            android:id="@+id/llStats"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/profile_box" app:tint="#6B7280" android:contentDescription="Registrations" />
-            <TextView android:id="@+id/tvRegisteredCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="178 Registered" android:textColor="#6B7280" android:textSize="10sp" />
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="@id/tvEventTitle"
+            app:layout_constraintTop_toBottomOf="@id/llLocation">
+            <TextView
+                android:id="@+id/tvSeatsLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_category_item"
+                android:backgroundTint="#F0FDF4"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:text="120 Seats Left"
+                android:textColor="#16A34A"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_8"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/profile_box" app:tint="@color/gray_500" android:contentDescription="Registrations" />
+                <TextView android:id="@+id/tvRegisteredCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_4" android:text="178 Registered" android:textColor="@color/gray_500" android:textSize="10sp" />
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
 
-    <!-- Buttons Section -->
-    <LinearLayout
-        android:id="@+id/llButtons"
-        android:layout_width="120dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ivBookmark">
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAction"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:backgroundTint="#C1272D"
-            android:padding="0dp"
-            android:text="Register"
-            android:textAllCaps="false"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            app:cornerRadius="8dp" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDetails"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="4dp"
-            android:padding="0dp"
-            android:text="Details"
-            android:textAllCaps="false"
-            android:textColor="#4B5563"
-            android:textSize="13sp"
-            app:cornerRadius="8dp"
-            app:strokeColor="#D1D5DB" />
-    </LinearLayout>
+        <!-- Buttons Section -->
+        <LinearLayout
+            android:id="@+id/llButtons"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivBookmark">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAction"
+                style="@style/Widget.CampusConnect.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:padding="0dp"
+                android:text="Register"
+                android:textSize="13sp"
+                app:cornerRadius="@dimen/radius_small" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDetails"
+                style="@style/Widget.CampusConnect.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="@dimen/spacing_4"
+                android:padding="0dp"
+                android:text="Details"
+                android:textSize="13sp"
+                app:cornerRadius="@dimen/radius_small" />
+        </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
