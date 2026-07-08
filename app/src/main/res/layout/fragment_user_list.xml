@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white"
-    android:orientation="vertical">
+    android:background="@color/window_background">
 
     <!-- Header Section -->
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#C1272D"
-        android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:background="@color/primaryRed"
+        android:paddingBottom="@dimen/spacing_16"
+        app:layout_constraintTop_toTopOf="parent">
 
         <RelativeLayout
+            android:id="@+id/rlToolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:paddingHorizontal="16dp">
+            android:paddingHorizontal="@dimen/spacing_16"
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/btnBack"
@@ -26,13 +28,14 @@
                 android:layout_height="24dp"
                 android:layout_centerVertical="true"
                 android:src="@drawable/back_arrow"
-                app:tint="@android:color/white" />
+                app:tint="@color/white"
+                android:contentDescription="Back" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="@dimen/spacing_16"
                 android:layout_toEndOf="@id/btnBack"
                 android:orientation="vertical">
 
@@ -40,7 +43,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Select Contact"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -53,49 +56,54 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:src="@drawable/menu"
-                app:tint="@android:color/white" />
         </RelativeLayout>
 
-        <!-- Search Bar in Header -->
-        <LinearLayout
+        <!-- Standardized Search Bar in Header -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvSearch"
+            style="@style/Widget.CampusConnect.Card"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_search_header"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp">
+            android:layout_marginHorizontal="@dimen/spacing_16"
+            android:layout_marginTop="@dimen/spacing_8"
+            app:cardBackgroundColor="#FEE2E2"
+            app:cardElevation="0dp"
+            app:layout_constraintTop_toBottomOf="@id/rlToolbar">
 
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/search"
-                app:tint="#FEE2E2" />
-
-            <EditText
-                android:id="@+id/etSearchUsers"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginStart="12dp"
-                android:background="@android:color/transparent"
-                android:hint="Search contacts..."
-                android:inputType="text"
-                android:textColor="@android:color/white"
-                android:textColorHint="#FEE2E2"
-                android:textSize="14sp" />
-        </LinearLayout>
-    </LinearLayout>
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/spacing_16">
 
-    <ScrollView
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/search"
+                    app:tint="@color/primaryRed"
+                    android:contentDescription="Search Icon" />
+
+                <EditText
+                    android:id="@+id/etSearchUsers"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/spacing_12"
+                    android:background="@android:color/transparent"
+                    android:hint="Search contacts..."
+                    android:inputType="text"
+                    android:textColor="@color/primaryRed"
+                    android:textColorHint="@color/primaryRed"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clHeader">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -110,8 +118,8 @@
                 android:background="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="16dp"
+                android:paddingHorizontal="@dimen/spacing_16"
+                android:paddingVertical="@dimen/spacing_16"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -119,19 +127,19 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:background="@drawable/profile_circle"
-                    android:backgroundTint="#FFE4E6"
+                    android:backgroundTint="@color/primaryRedLight"
                     android:padding="10dp"
                     android:src="@drawable/menu"
-                    app:tint="#C1272D" />
+                    app:tint="@color/primaryRed"
+                    android:contentDescription="New Group" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="@dimen/spacing_16"
                     android:text="New Group"
-                    android:textColor="#000000"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    style="@style/TextAppearance.CampusConnect.SubHeading"
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <RelativeLayout
@@ -139,8 +147,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="16dp"
+                android:paddingHorizontal="@dimen/spacing_16"
+                android:paddingVertical="@dimen/spacing_16"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -149,41 +157,32 @@
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:background="@drawable/profile_circle"
-                    android:backgroundTint="#FFE4E6"
+                    android:backgroundTint="@color/primaryRedLight"
                     android:padding="10dp"
                     android:src="@drawable/add"
-                    app:tint="#C1272D" />
+                    app:tint="@color/primaryRed"
+                    android:contentDescription="New Contact" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="@dimen/spacing_16"
                     android:layout_toEndOf="@id/ivNewContact"
                     android:text="New Contact"
-                    android:textColor="#000000"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:src="@drawable/copy"
-                    app:tint="#94A3B8" />
+                    style="@style/TextAppearance.CampusConnect.SubHeading"
+                    android:textSize="16sp" />
             </RelativeLayout>
 
             <!-- Section Header -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#F8FAFC"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="12dp"
+                android:background="@color/gray_50"
+                android:paddingHorizontal="@dimen/spacing_16"
+                android:paddingVertical="@dimen/spacing_12"
                 android:text="CONTACTS ON CAMPUSCONNECT"
-                android:textColor="#64748B"
-                android:textSize="11sp"
+                style="@style/TextAppearance.CampusConnect.Subtitle"
                 android:textStyle="bold" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -194,6 +193,6 @@
                 tools:listitem="@layout/item_contact" />
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

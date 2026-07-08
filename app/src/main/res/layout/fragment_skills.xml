@@ -107,14 +107,14 @@
         style="@style/TextAppearance.CampusConnect.Heading"
         app:layout_constraintTop_toBottomOf="@id/topBar" />
 
-    <!-- Search Bar Container -->
+    <!-- Standardized Search Bar -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cvSearch"
         style="@style/Widget.CampusConnect.Card"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="52dp"
         android:layout_marginHorizontal="@dimen/spacing_16"
-        android:layout_marginTop="@dimen/spacing_8"
+        android:layout_marginTop="@dimen/spacing_16"
         android:visibility="gone"
         app:cardElevation="2dp"
         app:layout_constraintTop_toBottomOf="@id/tvBrowseTitle">
@@ -139,7 +139,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginStart="@dimen/spacing_12"
                 android:background="@android:color/transparent"
-                android:hint="Search skills...."
+                android:hint="Search skills..."
                 android:inputType="text"
                 android:textColor="@color/gray_900"
                 android:textSize="14sp" />

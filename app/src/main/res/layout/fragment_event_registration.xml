@@ -251,8 +251,9 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_resume_input"
-                    android:hint="Enter your phone number"
+                    android:hint="10-digit phone number"
                     android:inputType="phone"
+                    android:maxLength="10"
                     android:paddingHorizontal="16dp"
                     android:textColor="#000000"
                     android:textSize="14sp" />
