@@ -39,7 +39,7 @@
                 android:id="@+id/btnChat"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:background="@drawable/profile_circle"
+                android:background="@drawable/bg_circle"
                 android:backgroundTint="@color/primaryRedLight">
                 <ImageView
                     android:layout_width="16dp"
@@ -55,7 +55,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_marginStart="@dimen/spacing_12"
-                android:background="@drawable/profile_circle"
+                android:background="@drawable/bg_circle"
                 android:backgroundTint="#F1F5FE">
                 <ImageView
                     android:layout_width="16dp"

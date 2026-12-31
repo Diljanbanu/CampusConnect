@@ -41,7 +41,7 @@
             android:id="@+id/btnAddSkill"
             android:layout_width="36dp"
             android:layout_height="36dp"
-            android:background="@drawable/profile_circle"
+            android:background="@drawable/bg_circle"
             android:backgroundTint="#8B5CF6"
             android:elevation="4dp"
             app:layout_constraintBottom_toBottomOf="parent"
